@@ -199,10 +199,11 @@ def _from_geckoterminal(limit):
                     fee_pct = None
             base_id = p["relationships"]["base_token"]["data"]["id"]
             quote_id = p["relationships"]["quote_token"]["data"]["id"]
+            # ids look like "base_0xabc..." — the address already carries 0x.
             cands.append({
                 "pool": a["address"],
-                "base_token": "0x" + base_id.rsplit("_", 1)[-1],
-                "quote_token": "0x" + quote_id.rsplit("_", 1)[-1],
+                "base_token": base_id.split("_", 1)[-1],
+                "quote_token": quote_id.split("_", 1)[-1],
                 "pair_name": name,
                 "chain": net,
                 "dex": dex,

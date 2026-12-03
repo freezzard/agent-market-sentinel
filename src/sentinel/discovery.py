@@ -3,10 +3,12 @@
 Source order (first source that yields candidates wins; every attempt is
 recorded in LAST_ATTEMPTS and each candidate carries its `source`):
 
-1. `uniswap_api`   — official Uniswap API (api.uniswap.org). As of
-                     2026-12-03 it answers ACCESS_DENIED without an API key,
-                     which we do not have; the attempt is kept so the day a
-                     key exists this becomes the primary source again.
+1. `uniswap_api`   — official Uniswap Trading API
+                     (trade-api.gateway.uniswap.org), key read at runtime
+                     from a local 0600 file outside this repo. Verified live
+                     2026-12-03 (HTTP 200 quote). It is a quote API, so this
+                     leg anchors the ETH price; pool listing comes from
+                     legs 2-3.
 2. `onchain_base_v3` — raw eth_getLogs of PoolCreated on the Uniswap V3
                      factory on Base via the public RPC (mainnet.base.org).
                      Pure-stdlib JSON-RPC + a small pure-Python Keccak-256
@@ -23,6 +25,7 @@ Candidate schema:
 """
 
 import json
+import os
 import urllib.request
 
 UA = {"User-Agent": "agent-market-sentinel/0.1", "Accept": "application/json"}
@@ -118,10 +121,53 @@ def _rpc(url, method, params):
 
 # ---------------------------------------------------------------- sources
 
+KEY_FILE = os.environ.get(
+    "UNISWAP_API_KEY_FILE",
+    os.path.expanduser("~/.config/agent-sentinel/uniswap.key"))
+GATEWAY = "https://trade-api.gateway.uniswap.org/v1/quote"
+ETH_NATIVE = "0x0000000000000000000000000000000000000000"
+USDC_MAINNET = "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+QUOTE_SWAPPER = "0xa6435B7c53499e639AF26dC275E62718cac84e97"
+
+
 def _from_uniswap_api(limit):
-    """Official Uniswap API. Currently key-gated (ACCESS_DENIED)."""
-    out = _http_json("https://api.uniswap.org/v2/quote", {})
-    raise RuntimeError(f"uniswap api answered: {out}")
+    """Official Uniswap Trading API (gateway), key from a local 0600 file.
+
+    The key never lives in this repo: it is read at runtime from KEY_FILE
+    (default ~/.config/agent-sentinel/uniswap.key). The Trading API is a
+    quote API, not a pool-listing API, so this leg returns one live
+    ETH->USDC quote as the official-API price anchor; pool discovery
+    itself comes from the on-chain / GeckoTerminal legs below.
+    """
+    with open(KEY_FILE) as f:
+        key = f.read().strip()
+    body = {
+        "tokenIn": ETH_NATIVE, "tokenOut": USDC_MAINNET,
+        "tokenInChainId": 1, "tokenOutChainId": 1,
+        "amount": "1000000000000000", "type": "EXACT_INPUT",
+        "swapper": QUOTE_SWAPPER,
+    }
+    req = urllib.request.Request(
+        GATEWAY, data=json.dumps(body).encode(),
+        headers={"x-api-key": key, "Content-Type": "application/json",
+                 "Accept": "application/json",
+                 "x-universal-router-version": "2.0"},
+        method="POST")
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        data = json.loads(r.read().decode())
+    out_amount = int(data["quote"]["output"]["amount"])
+    return [{
+        "source": "uniswap_api",
+        "chain": "ethereum",
+        "dex": "uniswap",
+        "pool": None,
+        "base_token": USDC_MAINNET,
+        "quote_token": ETH_NATIVE,
+        "price_usd": out_amount / 1e6 / 0.001,
+        "liquidity_usd": None,
+        "fee": None,
+        "note": "official Trading API quote anchor: 0.001 ETH -> USDC",
+    }]
 
 
 BASE_RPCS = ["https://mainnet.base.org", "https://base-rpc.publicnode.com",
@@ -228,19 +274,25 @@ _SOURCES = [
 
 
 def discover(limit: int = 20) -> list[dict]:
-    """Return real candidate pools from the first live source that answers."""
+    """Merge candidates from every live source that answers.
+
+    The uniswap_api leg contributes its price anchor; the pool legs
+    contribute the candidate list. Attempts are recorded in LAST_ATTEMPTS.
+    """
     LAST_ATTEMPTS.clear()
+    merged: list[dict] = []
     for name, fn in _SOURCES:
         try:
             cands = fn(limit)
-        except Exception as e:  # source unavailable: record and fall through
+        except Exception as e:  # source unavailable: record and continue
             LAST_ATTEMPTS.append({"source": name, "ok": False,
                                   "error": str(e)[:200]})
             continue
         if cands:
             LAST_ATTEMPTS.append({"source": name, "ok": True,
                                   "count": len(cands)})
-            return cands
-        LAST_ATTEMPTS.append({"source": name, "ok": False,
-                              "error": "empty result"})
-    return []
+            merged.extend(cands)
+        else:
+            LAST_ATTEMPTS.append({"source": name, "ok": False,
+                                  "error": "empty result"})
+    return merged[:limit] if merged else []

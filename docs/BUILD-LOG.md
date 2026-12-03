@@ -10,6 +10,30 @@
   Pack claimed, Continuity Track selected).
 - Next: Uniswap API read test from the build machine, then discovery module.
 
+## 2026-12-03 evening (WIB) — official Uniswap API connected
+
+Measured:
+- Uniswap Developer Platform account created (rezadronne@gmail.com, profile
+  Fahmi Reza / team freezzard); API key "agent-market-sentinel" issued
+  20:06 WIB, 6 RPS limit. The key value never entered chat, logs, or this repo.
+- Key stored as a local file with mode 0600 outside the repo
+  (~/.config/agent-sentinel/uniswap.key); discovery reads it at runtime via
+  UNISWAP_API_KEY_FILE. Two attempts to store it in the hosted vault card
+  failed at the card's automatic check (gateway only answers full POST quote
+  calls), so the user supplied the key as a file instead.
+- First real call: POST trade-api.gateway.uniswap.org/v1/quote returned
+  HTTP 200 — 0.001 ETH -> 1.562050 USDC, gas fee USD 2.89. Key proven valid.
+- discovery.discover() now merges sources instead of first-wins:
+  uniswap_api OK (1 price anchor, ETH = $1,562.05), geckoterminal OK
+  (6 pool candidates in the test run), onchain_base_v3 empty window
+  (no PoolCreated logs, recorded as an attempt, not an error).
+- main.run fixed: it referenced a "contract" field no source emits; it now
+  verifies base_token and treats the API anchor as a non-candidate row.
+
+Not yet known / next:
+- Full sale-probe battery (ABI reads) still to be wired into verify.
+- Demo run recording still to be produced.
+
 ## 2026-12-03 malam (WIB) — build kickoff, perintah Mas "GO jalankan Agent-Sentinel" 19:57
 
 ### Dibangun

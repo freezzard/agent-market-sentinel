@@ -97,3 +97,28 @@ Not yet known / next:
   slot0/reserve tambahan bila jalur itu yang menjawab.
 - Repo GitHub freezzard/agent-market-sentinel belum dibuat (bagian Mas);
   belum ada push apa pun.
+
+## Build 2 — 5 Dec 2026: full battery, demo, README final
+
+- Verify now wires the FULL sale-probe battery (was gate (a) only):
+  ABI fingerprint + known-family registry lookup, every view/pure call
+  from the real ABI executed via batch-read (16 per batch), live sale
+  state read back (owner / paused / totalSupply / price / cost), and an
+  owner-power scan over the full ABI (withdraw, blacklist, setTax/setFee,
+  rescue, sweep, drain, pause family).
+- Verdict mapping v1: no Sourcify match = BAD; partial_match = POTENSIAL;
+  full match + battery flags or incomplete reads = POTENSIAL; full match
+  + clean battery = GOOD. (An earlier draft also required a known family
+  for GOOD; dropped — the Uniswap V3 factory itself is not in the sale
+  family registry, and full source verification is the real gate.)
+- Base support: batch-read ships endpoint lists for BSC/ETH only, so
+  Base calls go through a single-RPC override (base-rpc.publicnode.com).
+  batch_read.py is executed with its own venv interpreter
+  (pycryptodome lives there, not in system Python).
+- Control re-check: Uniswap V3 factory on Base -> GOOD (battery 2/2).
+- Demo run recorded (docs/demo-run-2026-12-05.txt): Uniswap API anchor +
+  20 fresh pools discovered; top 5 verified — 2 GOOD, 3 BAD; guard
+  blocked every action (nothing live is pre-cleared); control GOOD.
+- README finalized: pipeline, run instructions, demo summary + link.
+- Remaining: create the project on the ETHGlobal dashboard, link this
+  repo, submit before 6 Dec 20:00 WIB.

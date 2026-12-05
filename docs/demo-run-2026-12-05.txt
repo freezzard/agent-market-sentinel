@@ -1,0 +1,69 @@
+=== Agent Market Sentinel — live demo run ===
+- pool None (uniswap on ethereum)
+  token 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48  price $1515.34400000  verdict ANCHOR  action_allowed=False (price anchor only)
+- pool 0x51d0bcf3bd685717b0618bc3a0d4b699a17c82c2 (uniswap-v2-base on base)
+  token 0x26ffb2d0d3d433ba2b0d909d7ff7fed4a15df196  price $0.00000273  verdict GOOD  action_allowed=False (target not pre-cleared)
+    · sourcify match
+    · battery: 5/5 view reads ok, 9 functions, fingerprint 05f8a76b126ca3b8
+    · unknown contract family: source review still required
+    · state totalSupply = 7700000000000000000000000000
+    · 1 view functions need manual arguments (not auto-probed)
+- pool 0x2c0e156aa351cf429a845ea1c375cb5ad18a2aa3 (uniswap-v2-base on base)
+  token 0x0dc7d1f8ee5bd5fddd92e70e0dbce29a689cefe7  price $0.00000649  verdict GOOD  action_allowed=False (target not pre-cleared)
+    · sourcify match
+    · battery: 5/5 view reads ok, 9 functions, fingerprint 05f8a76b126ca3b8
+    · unknown contract family: source review still required
+    · state totalSupply = 8600000000000000000000000000
+    · 1 view functions need manual arguments (not auto-probed)
+- pool 0xd717d9f6dda54593e874a6e6f478b944fa56ab39ad9314d177d522c90eeeb2f7 (uniswap-v4-base on base)
+  token 0xb200000000000000000000eceb4f16ba8c3f8685  price $0.00000073  verdict BAD  action_allowed=False (target not pre-cleared)
+    · no sourcify match: contract unverified, gate (a) failed
+- pool 0xf6c8b0514d68c9f432a4539016b957685b0487d1 (uniswap-v2-base on base)
+  token 0x67b36d0565f5063db51732631720fd47b40fd3e4  price $0.00000144  verdict BAD  action_allowed=False (target not pre-cleared)
+    · no sourcify match: contract unverified, gate (a) failed
+- pool 0x93d36505ad205f8ca1609eb425357be79e887adb4189bec2cd55a17b91e441a3 (uniswap-v4-base on base)
+  token 0x0000000000000000000000000000000000000000  price $1373.96000000  verdict BAD  action_allowed=False (target not pre-cleared)
+    · no sourcify match: contract unverified, gate (a) failed
+- pool 0x6108fdb8426f03ce82e3b1dce2e34b474b853013 (uniswap-v2-base on base)
+  token 0x5de4e871516f53c6b742e9a093bc9fb509791958  price $0.00000000  verdict DISCOVERED  action_allowed=False (not in verify_top for this run)
+- pool 0x35bdf6fbd0feb3e879a8a8c58be3f34a3d493619bac4cd289a1ed8b2fcb24fe8 (uniswap-v4-base on base)
+  token 0xb20000000000000000000099a76bc432ac6be54d  price $0.00000296  verdict DISCOVERED  action_allowed=False (not in verify_top for this run)
+- pool 0xe17e72803e23b12e4030827528fff16009f8fcfd256589dbfd80cc0d96fcb383 (uniswap-v4-base on base)
+  token 0xb200000000000000000000c3d389fd3ecccebee2  price $0.00000292  verdict DISCOVERED  action_allowed=False (not in verify_top for this run)
+- pool 0x8463547701502c933ac96518b5efc8800b42f870536359004d164e74cb581dc3 (uniswap-v4-base on base)
+  token 0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf  price $43793.94034947  verdict DISCOVERED  action_allowed=False (not in verify_top for this run)
+- pool 0x38a0583624ca474481022566434ff0321ee54b946aeaf87f9bd9df0782b8bdc9 (uniswap-v4-base on base)
+  token 0x2912d403e4d7ba656e0ce88e2ab34ce790733890  price $0.07370572  verdict DISCOVERED  action_allowed=False (not in verify_top for this run)
+- pool 0x1fa502564dccbc11c5ecde3a25f143731aa210d1ddc90eca94b6a1f25b7adf25 (uniswap-v4-base on base)
+  token 0x354d95b8427fd3f4beaa0218e99cf382782bdc93  price $0.04586668  verdict DISCOVERED  action_allowed=False (not in verify_top for this run)
+- pool 0x38e04e83f25872ce974f23ff191bb31fca88142b7f53d65dcbb262345bbfc898 (uniswap-v4-base on base)
+  token 0x3be6e5cdd77471c04db3b93976a62a49c3fb2053  price $0.00243973  verdict DISCOVERED  action_allowed=False (not in verify_top for this run)
+- pool 0x9c8602c278d5f3128cfc532a530b5fde65e979a74bc466e9596414ac87a22d78 (uniswap-v4-base on base)
+  token 0x0d7552f95b5717c7d6352735e0f46d48cec5229e  price $1.86684283  verdict DISCOVERED  action_allowed=False (not in verify_top for this run)
+- pool 0xb4a73bfdda3dd1143664d92af0698c0eea4038328b216557fc659a6eab037082 (uniswap-v4-base on base)
+  token 0x042d037f3025e2a36de61364e92c012b1fc1af26  price $0.07324139  verdict DISCOVERED  action_allowed=False (not in verify_top for this run)
+- pool 0x511560647738ba7ad99aa21726f16eda0d12633e2a90840be02996cf7553f548 (uniswap-v4-base on base)
+  token 0x3d8561501ba7aaa6a1c02c0cb4162007efc49638  price $0.08705010  verdict DISCOVERED  action_allowed=False (not in verify_top for this run)
+- pool 0x0e463610b3cf1e56eb76db96f2206beba1da2a132a3e768bfc77fd5db40045ac (uniswap-v4-base on base)
+  token 0x1020d48501f0bb36bdc1151dd08711edb97933d8  price $0.00349692  verdict DISCOVERED  action_allowed=False (not in verify_top for this run)
+- pool 0xeada4d20d68d1801ac698ce6f815824328eaa84a46a331c0dcbd2e44b069c263 (uniswap-v4-base on base)
+  token 0x068c0edb558336d72835be63b7e9b7548089de03  price $0.03441030  verdict DISCOVERED  action_allowed=False (not in verify_top for this run)
+- pool 0xd0ca0b6303ee546de7a4fd622455ae0bf623becd10b1ef31b4a133ab7bc83f9b (uniswap-v4-base on base)
+  token 0x0d2ecc2d3c9aaf58c46c18a2d1720a04ef7c1308  price $0.00321514  verdict DISCOVERED  action_allowed=False (not in verify_top for this run)
+- pool 0x7f8c6efebe2396d42f8bf360f5fc0fc01884ee1e84b406558793778a66fd20df (uniswap-v4-ethereum on eth)
+  token 0x79365710f55d33c4da050ed805327aa7fb34f527  price $0.00000503  verdict DISCOVERED  action_allowed=False (not in verify_top for this run)
+
+=== Control check: Uniswap V3 factory on Base (0x33128a8fC17869897dcE68Ed026d694621f6FDfD) ===
+{
+  "verdict": "GOOD",
+  "sourcify_match": "match",
+  "deployer": "0x7AC7499f3754B65CF9089db328ef51151a78EC00",
+  "family": null,
+  "flags": []
+}
+  · sourcify match
+  · deployer: 0x7AC7499f3754B65CF9089db328ef51151a78EC00
+  · battery: 2/2 view reads ok, 7 functions, fingerprint 4ce396b554304f8b
+  · unknown contract family: source review still required
+  · state owner = 0xabea76658b205696d49b5f91b2a03536cb8a3be1
+  · 2 view functions need manual arguments (not auto-probed)

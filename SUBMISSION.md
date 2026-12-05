@@ -22,8 +22,15 @@
       top 5 verified 2 GOOD / 3 BAD, guard blocked all, control GOOD)
 - [x] README final: what it does, how to run, architecture, demo link
       (5 Dec)
-- [ ] Project created on the ETHGlobal dashboard and linked to this repo
-- [ ] Submission sent before 6 Dec 20:00 WIB
+- [x] Project created on the ETHGlobal dashboard and linked to this repo
+      (5 Dec: "AgentMarketSentinel", repo attached as Primary, Uniswap
+      Foundation prize selected)
+- [x] Submission sent before 6 Dec 20:00 WIB
+      (SUBMITTED 5 Dec 2026 ±09:52 WIB — a full day ahead of the internal
+      target. Checklist 6 of 6 complete; media v2 per Pickle's Markas
+      design spec: logo, banner, 3 annotated screenshots, demo video
+      2m45s 720p. Public showcase:
+      https://ethglobal.com/showcase/agentmarketsentinel-6rp44)
 
 ## Rules kept
 
